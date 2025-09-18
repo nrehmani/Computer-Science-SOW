@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Year 7 Computing Scheme of Work</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        
+        nav {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #333;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        nav a:hover, nav a.active {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .term-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .term-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .term-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .scheme-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .scheme-table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .scheme-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+        
+        .scheme-table tr:hover {
+            background: #f8f9ff;
+        }
+        
+        .resource-link {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            margin: 0.2rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-link:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+        
+        .homework-link {
+            background: #FF9800;
+        }
+        
+        .homework-link:hover {
+            background: #e68900;
+        }
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .resource-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .resource-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .resource-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .term-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .scheme-table {
+                font-size: 0.9rem;
+            }
+            
+            .scheme-table th,
+            .scheme-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Year 7 Computing</h1>
+            <p class="subtitle">Scheme of Work & Resources</p>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="overview">Overview</a></li>
+                <li><a href="#" class="nav-link" data-section="term1">Term 1</a></li>
+                <li><a href="#" class="nav-link" data-section="term2">Term 2</a></li>
+                <li><a href="#" class="nav-link" data-section="term3">Term 3</a></li>
+                <li><a href="#" class="nav-link" data-section="resources">All Resources</a></li>
+            </ul>
+        </nav>
+        
+        <div id="overview" class="content-section active">
+            <h2>Year Overview</h2>
+            <div class="term-overview">
+                <div class="term-card" onclick="showSection('term1')">
+                    <h3>Term 1</h3>
+                    <p>Office Apps & IT Induction</p>
+                    <p><strong>6-7 sessions</strong></p>
+                </div>
+                <div class="term-card" onclick="showSection('term2')">
+                    <h3>Term 2</h3>
+                    <p>E-safety & Media Literacy</p>
+                    <p><strong>6-7 sessions</strong></p>
+                </div>
+                <div class="term-card" onclick="showSection('term3')">
+                    <h3>Term 3</h3>
+                    <p>Visual Programming & HTML/CSS</p>
+                    <p><strong>6-7 sessions</strong></p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="term1" class="content-section">
+            <h2>Term 1 - Office Apps & IT Induction</h2>
+            <table class="scheme-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Concepts to Teach</th>
+                        <th>Assessment Type</th>
+                        <th>Resources</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>IT Induction</strong></td>
+                        <td>Basic computer skills, logging in, file management</td>
+                        <td>Practical assessment</td>
+                        <td>
+                            <a href="#" class="resource-link">Getting Started Guide</a>
+                            <a href="#" class="resource-link homework-link">Setup Homework</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Office Apps</strong></td>
+                        <td>Word processing, presentations, spreadsheets</td>
+                        <td>Weekly homework</td>
+                        <td>
+                            <a href="#" class="resource-link">Word Templates</a>
+                            <a href="#" class="resource-link">PowerPoint Guide</a>
+                            <a href="#" class="resource-link">Excel Basics</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>File Management</strong></td>
+                        <td>Folders, saving, organizing digital content</td>
+                        <td>Small project</td>
+                        <td>
+                            <a href="#" class="resource-link">File Organization Worksheet</a>
+                            <a href="#" class="resource-link homework-link">Practice Tasks</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="term2" class="content-section">
+            <h2>Term 2 - E-safety & Media Literacy</h2>
+            <table class="scheme-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Concepts to Teach</th>
+                        <th>Assessment Type</th>
+                        <th>Resources</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Digital Citizenship</strong></td>
+                        <td>Online behavior, digital footprint, cyberbullying</td>
+                        <td>Discussion & reflection</td>
+                        <td>
+                            <a href="#" class="resource-link">E-safety Videos</a>
+                            <a href="#" class="resource-link">Discussion Prompts</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Media Literacy</strong></td>
+                        <td>Evaluating sources, fake news, bias recognition</td>
+                        <td>Research project</td>
+                        <td>
+                            <a href="#" class="resource-link">Source Evaluation Checklist</a>
+                            <a href="#" class="resource-link homework-link">Research Tasks</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Digital Wellness</strong></td>
+                        <td>Screen time, healthy tech habits, balance</td>
+                        <td>Personal reflection</td>
+                        <td>
+                            <a href="#" class="resource-link">Wellness Tracker</a>
+                            <a href="#" class="resource-link">Tips & Strategies</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="term3" class="content-section">
+            <h2>Term 3 - Visual Programming & Web Development</h2>
+            <table class="scheme-table">
+                <thead>
+                    <tr>
+                        <th>Topic</th>
+                        <th>Concepts to Teach</th>
+                        <th>Assessment Type</th>
+                        <th>Resources</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Visual Programming</strong></td>
+                        <td>Scratch basics, loops, conditionals, sprites</td>
+                        <td>Game creation project</td>
+                        <td>
+                            <a href="#" class="resource-link">Scratch Tutorials</a>
+                            <a href="#" class="resource-link">Game Templates</a>
+                            <a href="#" class="resource-link homework-link">Coding Challenges</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>HTML & CSS</strong></td>
+                        <td>Basic markup, styling, web page structure</td>
+                        <td>Website project</td>
+                        <td>
+                            <a href="#" class="resource-link">HTML Cheat Sheet</a>
+                            <a href="#" class="resource-link">CSS Examples</a>
+                            <a href="#" class="resource-link">Web Inspector Guide</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Project Presentation</strong></td>
+                        <td>Showcasing work, peer feedback, reflection</td>
+                        <td>Final presentation</td>
+                        <td>
+                            <a href="#" class="resource-link">Presentation Rubric</a>
+                            <a href="#" class="resource-link">Peer Review Forms</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="resources" class="content-section">
+            <h2>All Resources</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <h3>🖥️ Setup & Basics</h3>
+                    <p>Computer setup, login guides, and basic navigation</p>
+                    <a href="#" class="resource-link">Download Pack</a>
+                </div>
+                <div class="resource-card">
+                    <h3>📝 Office Suite</h3>
+                    <p>Word, PowerPoint, and Excel templates and tutorials</p>
+                    <a href="#" class="resource-link">View Resources</a>
+                </div>
+                <div class="resource-card">
+                    <h3>🛡️ E-safety Materials</h3>
+                    <p>Videos, worksheets, and discussion materials for digital citizenship</p>
+                    <a href="#" class="resource-link">Access Materials</a>
+                </div>
+                <div class="resource-card">
+                    <h3>🎮 Programming Resources</h3>
+                    <p>Scratch projects, coding challenges, and game templates</p>
+                    <a href="#" class="resource-link">Open Scratch</a>
+                </div>
+                <div class="resource-card">
+                    <h3>🌐 Web Development</h3>
+                    <p>HTML/CSS tutorials, examples, and project templates</p>
+                    <a href="#" class="resource-link">View Code Examples</a>
+                </div>
+                <div class="resource-card">
+                    <h3>📊 Assessment Tools</h3>
+                    <p>Rubrics, checklists, and peer evaluation forms</p>
+                    <a href="#" class="resource-link">Assessment Pack</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => link.classList.remove('active'));
+            document.querySelector(`[data-section="${sectionId}"]`).classList.add('active');
+        }
+        
+        // Navigation click handlers
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('data-section');
+                showSection(sectionId);
+            });
+        });
+        
+        // Smooth scrolling to top when switching sections
+        function smoothScrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        document.querySelectorAll('.nav-link, .term-card').forEach(element => {
+            element.addEventListener('click', smoothScrollToTop);
+        });
+    </script>
+</body>
+</html>
